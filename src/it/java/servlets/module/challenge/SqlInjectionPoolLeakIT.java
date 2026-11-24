@@ -4,11 +4,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import dbProcs.Database;
 import dbProcs.GetterIT;
 import dbProcs.Setter;
 import jakarta.servlet.http.HttpServlet;
 import java.io.IOException;
+import java.sql.Connection;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
@@ -302,5 +305,50 @@ public class SqlInjectionPoolLeakIT {
           output.contains(orderComplete), "Order " + (i + 1) + " did not complete: " + output);
       assertFalse(output.contains(orderFailed), "Order " + (i + 1) + " failed: " + output);
     }
+  }
+
+  /**
+   * SQL Injection 5's coupon lookup is a bound parameter, so a player can't make it fail. Hide the
+   * coupons table so the query fails after the servlet has borrowed its connection, repeat beyond
+   * the pool size, restore the table, then check a normal order still reaches the database.
+   */
+  @Test
+  public void sqlInjection5ReturnsConnectionsWhenQueriesFail() throws Exception {
+    ResourceBundle sqli5 = bundle("i18n.servlets.challenges.sqli.sqli5");
+    String orderComplete = sqli5.getString("response.orderComplete");
+    String[] order = {
+      "pineappleAmount",
+      "1",
+      "orangeAmount",
+      "0",
+      "appleAmount",
+      "0",
+      "bananaAmount",
+      "0",
+      "couponCode",
+      "noSuchCoupon"
+    };
+    try (Connection conn = Database.getCoreConnection(applicationRoot);
+        Statement stmt = conn.createStatement()) {
+      stmt.executeUpdate("RENAME TABLE `SQLiC5Shop`.`coupons` TO `SQLiC5Shop`.`couponsHidden`");
+      try {
+        for (int i = 0; i < BAD_REQUESTS; i++) {
+          try {
+            doPost(new SqlInjection5(), order);
+          } catch (Exception e) {
+            log.debug("Expected failure while the table is missing: " + e);
+          }
+        }
+      } finally {
+        stmt.executeUpdate("RENAME TABLE `SQLiC5Shop`.`couponsHidden` TO `SQLiC5Shop`.`coupons`");
+      }
+    }
+    String output = doPost(new SqlInjection5(), order);
+    assertTrue(
+        output.contains(orderComplete),
+        "A normal order did not reach the database after "
+            + BAD_REQUESTS
+            + " failed ones, so the servlet is keeping its connections: "
+            + output);
   }
 }
