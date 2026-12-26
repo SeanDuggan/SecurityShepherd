@@ -6,7 +6,6 @@ String levelName = "What is Mobile Input Validation?";
 String levelHash = "65ba38b8f569f52f0648d7fca0c25954827e9f8dd658928f302f30914d778e62";
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 ResourceBundle bundle = ResourceBundle.getBundle("i18n.lessons.m_input_validation." + levelHash, locale);
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
 String translatedLevelName = bundle.getString("title.question.m_input_validation");
 
 /**
@@ -67,7 +66,7 @@ if (request.getSession() != null)
 		<input type="button" value="<%= bundle.getString("button.showIntro") %>" id="showLesson" style="display: none;" />
 		<br />
 		<br /> <br />
-		<%= mobile.getString("mobileBlurb.appLink") %>
+		<%= MobileLevelPanel.html(request, locale, "Input Validation", true) %>
 		</p>
 		<script>
 			$('#hideLesson').click(function(){

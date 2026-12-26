@@ -29,7 +29,6 @@ String levelHash = "cfe68711def42bb0b201467b859322dd2750f633246842280dc68c858d20
 //Translation Stuff
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 ResourceBundle bundle = ResourceBundle.getBundle("i18n.challenges.mobile.clientSideInjection.clientSideInjection", locale);
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
 
 //Used more than once translations
 String LevelName = bundle.getString("challenge2.challengeName");
@@ -75,7 +74,7 @@ if (request.getSession() != null)
 		<p>
 			<%= paragraph1 %>
 			<br /> <br />
-			<%= mobile.getString("mobileBlurb.appLink") %>
+			<%= MobileLevelPanel.html(request, locale, "Client-Side Injection 2", false) %>
 
 		</p>
 	</div>

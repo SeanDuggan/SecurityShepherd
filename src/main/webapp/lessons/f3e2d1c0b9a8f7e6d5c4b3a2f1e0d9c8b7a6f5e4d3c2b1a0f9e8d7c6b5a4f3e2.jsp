@@ -5,7 +5,7 @@
 String levelName = "What is Mobile Inadequate Supply Chain Controls?";
 String levelHash = "f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2";
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
+ResourceBundle bundle = ResourceBundle.getBundle("i18n.lessons.m_supply_chain." + levelHash, locale);
 
 /**
  * This file is part of the Security Shepherd Project.
@@ -47,37 +47,25 @@ if (request.getSession() != null)
 	<script type="text/javascript" src="../js/clipboard-js/tooltips.js"></script>
 	<script type="text/javascript" src="../js/clipboard-js/clipboard-events.js"></script>
 	<div id="contentDiv">
-		<h2 class="title"><%= levelName %></h2>
+		<h2 class="title"><%= bundle.getString("title.question.m_supply_chain") %></h2>
 		<p>
 		<div id="lessonIntro">
-			Mobile applications commonly rely on third-party libraries and SDKs for functionality
-			such as analytics, advertising and networking. Including a vulnerable or malicious
-			dependency in an app introduces risk that may be invisible to the developer. This is
-			categorised as M2 in the OWASP Mobile Top 10.
+			<%= bundle.getString("paragraph.info.1") %>
 			<br /><br />
-			This lesson demonstrates how a vulnerable third-party library included in the Security
-			Shepherd mobile app exposes sensitive information through verbose debug log output.
-			Use <a href="https://developer.android.com/tools/logcat" target="_blank"><code>adb logcat</code></a> to capture the device log and locate the flag.
+			<%= bundle.getString("paragraph.info.2") %>
 			<br /><br />
-			Open the Supply Chain lesson in the app, then run:
-			<code>adb logcat -s VulnerableLibrary</code>
-			Watch the log output — the vulnerable dependency prints the flag in plaintext to logcat when the lesson screen is opened.
+			<%= bundle.getString("paragraph.info.3") %>
 			<br /><br />
-			OWASP notes that third-party libraries and SDKs introduce risk that can be invisible to
-			the app developer. A vulnerable dependency can be exploited to steal data, inject malware
-			or gain unauthorized access — and the app developer bears responsibility even though the
-			vulnerability originated outside their own code. Only include trusted, actively maintained
-			dependencies, pin them to specific versions, and audit them regularly using tools such as
-			<a href="https://owasp.org/www-project-dependency-check/" target="_blank">OWASP Dependency-Check</a>.
+			<%= bundle.getString("paragraph.info.4") %>
 			<br /><br />
 			OWASP Mobile Top 10 &ndash; M2: Inadequate Supply Chain Security
 			<br /> </br> </br>
-			<input type="button" value="Hide Lesson Introduction" id="hideLesson" />
+			<input type="button" value="<%= bundle.getString("button.hideIntro") %>" id="hideLesson" />
 		</div>
-		<input type="button" value="Show Lesson Introduction" id="showLesson" style="display: none;" />
+		<input type="button" value="<%= bundle.getString("button.showIntro") %>" id="showLesson" style="display: none;" />
 		<br />
 		<br /> <br />
-		<%= mobile.getString("mobileBlurb.appLink") %>
+		<%= MobileLevelPanel.html(request, locale, "Supply Chain Security", true) %>
 		</p>
 		<script>
 			$('#hideLesson').click(function(){

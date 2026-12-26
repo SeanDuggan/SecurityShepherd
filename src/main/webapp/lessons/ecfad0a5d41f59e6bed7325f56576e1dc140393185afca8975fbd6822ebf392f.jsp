@@ -10,7 +10,6 @@
 	//Translation Stuff
 	Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 	ResourceBundle bundle = ResourceBundle.getBundle("i18n.lessons.m_insecure_data_storage." + levelHash, locale);
-	ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
 	//Used more than once translations
 	String translatedLevelName = bundle.getString("title.question.m_insecure_data_storeage");
 	
@@ -88,7 +87,7 @@
 		<%= bundle.getString("challenge.description") %>
 
 		<br /> <br />
-		<%= mobile.getString("mobileBlurb.appLink") %>
+		<%= MobileLevelPanel.html(request, locale, "Insecure Data Storage", true) %>
 
 		<script>
 			

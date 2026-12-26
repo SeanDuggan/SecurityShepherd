@@ -5,7 +5,7 @@
 String levelName = "What is Mobile Insecure Authorization?";
 String levelHash = "749ea8a43debf521810ce13efe8f8f8a92318f51094957fc010507e4083d3dc7";
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
+ResourceBundle bundle = ResourceBundle.getBundle("i18n.lessons.m_insecure_authorization." + levelHash, locale);
 
 /**
  * This file is part of the Security Shepherd Project.
@@ -47,37 +47,25 @@ if (request.getSession() != null)
 	<script type="text/javascript" src="../js/clipboard-js/tooltips.js"></script>
 	<script type="text/javascript" src="../js/clipboard-js/clipboard-events.js"></script>
 	<div id="contentDiv">
-		<h2 class="title"><%= levelName %></h2>
+		<h2 class="title"><%= bundle.getString("title.question.m_insecure_authorization") %></h2>
 		<p>
 		<div id="lessonIntro">
-			Insecure authorization occurs when a mobile application enforces access controls purely on
-			the client side. A common pattern is storing a user role or permission flag in Android
-			<a href="https://developer.android.com/reference/android/content/SharedPreferences" target="_blank">SharedPreferences</a>. Because SharedPreferences files are stored in the app's data directory,
-			a user with a rooted device or <a href="https://developer.android.com/tools/adb" target="_blank">ADB</a> access can read and modify those values directly,
-			escalating their own privileges without any server-side check.
+			<%= bundle.getString("paragraph.info.1") %>
 			<br /><br />
-			This lesson demonstrates how client-side authorization can be bypassed by modifying a
-			locally stored role value in the Security Shepherd mobile app.
+			<%= bundle.getString("paragraph.info.2") %>
 			<br /><br />
-			Log in to the app with the demo credentials. Use <a href="https://developer.android.com/tools/adb" target="_blank">ADB</a> to inspect the app's SharedPreferences:
-			<code>adb shell run-as org.owasp.mobileshepherd cat shared_prefs/UserSession.xml</code>
-			Find the <code>user_role</code> value and change it from <code>user</code> to <code>admin</code>.
+			<%= bundle.getString("paragraph.info.3") %>
 			<br /><br />
-			OWASP states that backend systems must independently verify the roles and permissions of
-			the authenticated user — never trusting role or permission data transmitted from the
-			mobile device. The risk is heightened when authorization decisions are made on the device
-			rather than the server, particularly when offline usability requirements push developers
-			toward client-side checks. All client-side authorization controls must be assumed
-			bypassable.
+			<%= bundle.getString("paragraph.info.4") %>
 			<br /><br />
 			OWASP Mobile Top 10 &ndash; M3: Insecure Authentication/Authorization
 			<br /> </br> </br>
-			<input type="button" value="Hide Lesson Introduction" id="hideLesson" />
+			<input type="button" value="<%= bundle.getString("button.hideIntro") %>" id="hideLesson" />
 		</div>
-		<input type="button" value="Show Lesson Introduction" id="showLesson" style="display: none;" />
+		<input type="button" value="<%= bundle.getString("button.showIntro") %>" id="showLesson" style="display: none;" />
 		<br />
 		<br /> <br />
-		<%= mobile.getString("mobileBlurb.appLink") %>
+		<%= MobileLevelPanel.html(request, locale, "Insecure Authorization", true) %>
 		</p>
 		<script>
 			$('#hideLesson').click(function(){

@@ -29,7 +29,6 @@ String levelHash = "362f84cf26bf96aeae358d5d0bbee31e9291aaa5367594c29b3af542a757
 //Translation Stuff
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 ResourceBundle bundle = ResourceBundle.getBundle("i18n.challenges.mobile.insecureData.insecureDataStrings", locale);
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
 
 //Used more than once translations
 String LevelName = bundle.getString("challenge1.challengeName");
@@ -76,7 +75,7 @@ if (request.getSession() != null)
 			<br />
 			<%= paragraph1 %>
 			<br /> <br />
-			<%= mobile.getString("mobileBlurb.appLink") %>
+			<%= MobileLevelPanel.html(request, locale, "Insecure Data Storage 1", false) %>
 
 		</p>
 	</div>

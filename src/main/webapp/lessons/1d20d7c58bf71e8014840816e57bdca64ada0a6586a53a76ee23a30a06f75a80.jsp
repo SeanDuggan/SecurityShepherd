@@ -6,7 +6,6 @@ String levelName = "What is Mobile Security Misconfiguration?";
 String levelHash = "1d20d7c58bf71e8014840816e57bdca64ada0a6586a53a76ee23a30a06f75a80";
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 ResourceBundle bundle = ResourceBundle.getBundle("i18n.lessons.m_security_misconfiguration." + levelHash, locale);
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
 String translatedLevelName = bundle.getString("title.question.m_security_misconfiguration");
 
 /**
@@ -67,7 +66,7 @@ if (request.getSession() != null)
 		<input type="button" value="<%= bundle.getString("button.showIntro") %>" id="showLesson" style="display: none;" />
 		<br />
 		<br /> <br />
-		<%= mobile.getString("mobileBlurb.appLink") %>
+		<%= MobileLevelPanel.html(request, locale, "Security Misconfiguration", true) %>
 		</p>
 		<script>
 			$('#hideLesson').click(function(){

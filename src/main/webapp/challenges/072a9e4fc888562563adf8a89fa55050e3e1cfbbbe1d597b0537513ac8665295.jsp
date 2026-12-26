@@ -29,7 +29,6 @@ String levelHash = "072a9e4fc888562563adf8a89fa55050e3e1cfbbbe1d597b0537513ac866
 //Translation Stuff
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 ResourceBundle bundle = ResourceBundle.getBundle("i18n.challenges.mobile.reverseEngineer.reverseEngineer", locale);
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
 
 //Used more than once translations
 String i18nLevelName = bundle.getString("challenge1.challengeName");
@@ -76,7 +75,7 @@ if (request.getSession() != null)
 			<br />
 			<%= paragraph1 %>
 			<br /> <br />
-			<%= mobile.getString("mobileBlurb.appLink") %>
+			<%= MobileLevelPanel.html(request, locale, "Reverse Engineering 1", false) %>
 
 		</p>
 	</div>

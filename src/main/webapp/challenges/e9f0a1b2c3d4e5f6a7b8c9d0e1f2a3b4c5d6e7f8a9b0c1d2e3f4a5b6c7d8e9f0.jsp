@@ -17,7 +17,6 @@ String levelHash = "e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8
 
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 ResourceBundle bundle = ResourceBundle.getBundle("i18n.challenges.mobile.securityMisconfig.securityMisconfigStrings", locale);
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
 
 String LevelName = bundle.getString("challenge1.challengeName");
 String paragraph1 = bundle.getString("challenge1.para1");
@@ -56,7 +55,7 @@ if (request.getSession() != null)
 			<br />
 			<%= paragraph1 %>
 			<br /> <br />
-			<%= mobile.getString("mobileBlurb.appLink") %>
+			<%= MobileLevelPanel.html(request, locale, "Security Misconfiguration 1", false) %>
 		</p>
 	</div>
 	<% if(Analytics.googleAnalyticsOn) { %><%= Analytics.googleAnalyticsScript %><% } %>

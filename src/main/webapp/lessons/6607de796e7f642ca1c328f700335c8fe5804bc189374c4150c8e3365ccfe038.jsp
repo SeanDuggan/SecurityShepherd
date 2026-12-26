@@ -5,7 +5,7 @@
 String levelName = "What is Mobile Privacy Controls?";
 String levelHash = "6607de796e7f642ca1c328f700335c8fe5804bc189374c4150c8e3365ccfe038";
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
+ResourceBundle bundle = ResourceBundle.getBundle("i18n.lessons.m_privacy_controls." + levelHash, locale);
 
 /**
  * This file is part of the Security Shepherd Project.
@@ -47,35 +47,25 @@ if (request.getSession() != null)
 	<script type="text/javascript" src="../js/clipboard-js/tooltips.js"></script>
 	<script type="text/javascript" src="../js/clipboard-js/clipboard-events.js"></script>
 	<div id="contentDiv">
-		<h2 class="title"><%= levelName %></h2>
+		<h2 class="title"><%= bundle.getString("title.question.m_privacy_controls") %></h2>
 		<p>
 		<div id="lessonIntro">
-			Mobile applications sometimes embed sensitive information in file metadata without
-			the developer realising. <a href="https://en.wikipedia.org/wiki/Exif" target="_blank">EXIF (Exchangeable Image File Format)</a> data, for example, can
-			contain GPS coordinates, device identifiers, timestamps and other details that were
-			never intended to be shared publicly.
+			<%= bundle.getString("paragraph.info.1") %>
 			<br /><br />
-			This lesson demonstrates how to extract and read metadata embedded within image files
-			served by the Security Shepherd mobile app using a tool such as <a href="https://exiftool.org/" target="_blank">ExifTool</a>.
+			<%= bundle.getString("paragraph.info.2") %>
 			<br /><br />
-			In the app, tap <strong>Load Sample Image</strong> to load the preloaded photo, then tap
-			<strong>Analyze Metadata</strong> to view all EXIF fields displayed on screen.
-			The key is hidden in one of the EXIF tags.
+			<%= bundle.getString("paragraph.info.3") %>
 			<br /><br />
-			OWASP defines this risk broadly as inadequate protection of Personally Identifiable
-			Information (PII) — which includes not just obvious fields like names and addresses, but
-			also GPS coordinates, device identifiers, and timestamps embedded in file metadata.
-			The recommended first step is data minimisation: never collect or retain PII that is not
-			strictly necessary, and strip sensitive metadata before sharing any user-generated files.
+			<%= bundle.getString("paragraph.info.4") %>
 			<br /><br />
 			OWASP Mobile Top 10 &ndash; M6: Inadequate Privacy Controls
 			<br /> </br> </br>
-			<input type="button" value="Hide Lesson Introduction" id="hideLesson" />
+			<input type="button" value="<%= bundle.getString("button.hideIntro") %>" id="hideLesson" />
 		</div>
-		<input type="button" value="Show Lesson Introduction" id="showLesson" style="display: none;" />
+		<input type="button" value="<%= bundle.getString("button.showIntro") %>" id="showLesson" style="display: none;" />
 		<br />
 		<br /> <br />
-		<%= mobile.getString("mobileBlurb.appLink") %>
+		<%= MobileLevelPanel.html(request, locale, "Privacy Controls", true) %>
 		</p>
 		<script>
 			$('#hideLesson').click(function(){

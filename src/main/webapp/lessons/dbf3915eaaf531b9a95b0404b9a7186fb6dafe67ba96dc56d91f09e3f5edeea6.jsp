@@ -6,7 +6,6 @@ String levelName = "What is Mobile Insufficient Cryptography?";
 String levelHash = "dbf3915eaaf531b9a95b0404b9a7186fb6dafe67ba96dc56d91f09e3f5edeea6";
 Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 ResourceBundle bundle = ResourceBundle.getBundle("i18n.lessons.m_insufficient_cryptography." + levelHash, locale);
-ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
 String translatedLevelName = bundle.getString("title.question.m_insufficient_cryptography");
 
 /**
@@ -71,7 +70,7 @@ if (request.getSession() != null)
 		<br /> <br />
 		<%= bundle.getString("challenge.description") %>
 		<br /> <br />
-		<%= mobile.getString("mobileBlurb.appLink") %>
+		<%= MobileLevelPanel.html(request, locale, "Insufficient Cryptography", true) %>
 		</p>
 		<script>
 			$('#hideLesson').click(function(){

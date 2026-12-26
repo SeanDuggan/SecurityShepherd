@@ -10,7 +10,6 @@
 	//Translation Stuff
 	Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 	ResourceBundle bundle = ResourceBundle.getBundle("i18n.lessons.m_reverse_engineering." + levelHash, locale);
-	ResourceBundle mobile = ResourceBundle.getBundle("i18n.moduleGenerics.mobileGenericStrings", locale);
 	//Used more than once translations
 	String translatedLevelName = bundle.getString("title.question.m_reverse_engineering");
 	/**
@@ -94,7 +93,7 @@
 			style="display: none;" /> <br /> <br />
 		<%= bundle.getString("challenge.description") %>
 		<br /> <br />
-		<%= mobile.getString("mobileBlurb.appLink") %>
+		<%= MobileLevelPanel.html(request, locale, "Reverse Engineering", true) %>
 		<script>
 				$('#hideLesson').click(function(){
 					$("#lessonIntro").hide("slow", function(){
